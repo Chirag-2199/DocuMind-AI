@@ -51,7 +51,7 @@
 
 Vercel installs the runtime dependencies in `pyproject.toml`. FlashRank/ONNX is optional
 and disabled on serverless; the deployed pipeline uses reciprocal rank fusion instead.
-For local neural reranking, install `pip install '.[reranking]'` in `RagBackend`.
+For local neural reranking, install `pip install '.[reranking]'` in `Backend`.
 XLSX parsing uses openpyxl; the optional pandas fallback can be installed with
 `pip install '.[excel-fallback]'` for local use.
 Keep `langchain` and `langchain-community` out of the deployment dependencies unless
@@ -130,7 +130,7 @@ graph LR
 ## Repository Structure
 
 ```text
-RagBackend/
+Backend/
 ├── app/
 │   ├── api/                           # REST API layer & schemas
 │   │   ├── chat.py                    # SSE streaming, regenerate, markdown export
@@ -334,7 +334,7 @@ Runs the LLM-as-a-judge benchmark across session documents.
 
 ## Environment Configuration
 
-Create a `.env` file in `RagBackend/` with the following variables:
+Create a `.env` file in `Backend/` with the following variables:
 
 ```env
 # Google Gemini AI
@@ -375,7 +375,7 @@ LANGCHAIN_PROJECT=askdoc-backend
 ### 1. Clone & Set Up Virtual Environment
 ```bash
 git clone https://github.com/Chirag-2199/DocuMind-AIBackend.git
-cd RagBackend
+cd Backend
 
 python -m venv venv
 # On Windows:

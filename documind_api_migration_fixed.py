@@ -1,9 +1,9 @@
 from pathlib import Path
 from datetime import datetime
 import shutil, sys, re
-root=Path.cwd(); backend=root/'RagBackend'; app=backend/'app'; api=app/'api'
+root=Path.cwd(); backend=root/'Backend'; app=backend/'app'; api=app/'api'
 if not backend.is_dir():
-    print('Run this script from the DocuMind-AI project root (the folder containing RagBackend).'); sys.exit(1)
+    print('Run this script from the DocuMind-AI project root (the folder containing Backend).'); sys.exit(1)
 files=[app/'auth.py',api/'chat.py',api/'deps.py',api/'documents.py',api/'evaluations.py',api/'sessions.py',api/'router.py',app/'config.py',app/'db'/'models.py',backend/'main.py']
 if any(not p.is_file() for p in files):
     print('Required backend files missing; no changes made.'); sys.exit(1)
@@ -138,5 +138,5 @@ except Exception as exc:
     sys.exit(1)
 print('API migration completed.')
 print(f'Backup: {backup}')
-print('Next: cd .\\RagBackend; .\\venv\\Scripts\\Activate.ps1; python -m compileall app')
+print('Next: cd .\\Backend; .\\venv\\Scripts\\Activate.ps1; python -m compileall app')
 print('Then: python -c "from app.api.router import create_app; print(\'API imports OK\')"')

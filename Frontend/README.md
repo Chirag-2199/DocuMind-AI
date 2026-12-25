@@ -95,7 +95,7 @@ It connects to the FastAPI backend via authenticated REST endpoints and real-tim
 ## Project Structure
 
 ```text
-RagFrontend/
+Frontend/
 ├── app/                               # Next.js App Router pages
 │   ├── chat/                          # Conversational document intelligence
 │   │   ├── [id]/page.tsx              # Deep-linked session chat route
@@ -144,38 +144,38 @@ RagFrontend/
 ## Core UI Components
 
 ### 1. ChatInterface & Real-Time SSE Stream
-Located in [`components/ChatInterface.tsx`](file:///d:/rag/RagFrontend/components/ChatInterface.tsx):
+Located in [`components/ChatInterface.tsx`](file:///d:/rag/Frontend/components/ChatInterface.tsx):
 - Manages optimistic UI updates for both user messages and streaming assistant responses.
 - Implements `sendMessageStream()` using standard Web `fetch` and `ReadableStreamDefaultReader` to parse incoming SSE events (`status`, `token`, `done`, `error`).
 - Enforces free-tier limits on the client side (blocking message 3 and document 2 if no BYOK key is configured, and triggering the setup modal).
 
 ### 2. ChatArea & Inline Citation Inspector
-Located in [`components/ChatArea.tsx`](file:///d:/rag/RagFrontend/components/ChatArea.tsx):
+Located in [`components/ChatArea.tsx`](file:///d:/rag/Frontend/components/ChatArea.tsx):
 - Formats AI responses using `react-markdown` and `remark-gfm` for tables, bold emphasis, code blocks, and math formulas.
 - Automatically translates source references into interactive numbered badges. Clicking any badge opens a modal displaying the exact excerpt, source file, page number, and similarity score.
 - Displays execution metrics (response time, token count, and retrieval confidence).
 
 ### 3. Structure-Aware InputArea
-Located in [`components/InputArea.tsx`](file:///d:/rag/RagFrontend/components/InputArea.tsx):
+Located in [`components/InputArea.tsx`](file:///d:/rag/Frontend/components/InputArea.tsx):
 - Supports instant file selection and indexing via drag-and-drop.
 - Contains a quick-paste modal for indexing raw text snippets or copied articles.
 - Auto-resizing textarea with keyboard shortcuts (`Enter` to submit, `Shift+Enter` for multiline).
 
 ### 4. Bring-Your-Own-Key (BYOK) & Free Tier Modals
-Located in [`components/ApiKeySetupModal.tsx`](file:///d:/rag/RagFrontend/components/ApiKeySetupModal.tsx):
+Located in [`components/ApiKeySetupModal.tsx`](file:///d:/rag/Frontend/components/ApiKeySetupModal.tsx):
 - Automatically greets new users on first login or session creation.
 - Explains how to obtain a free Gemini API key from Google AI Studio.
 - Offers a **"Try Demo First (2 messages)"** option for immediate testing without configuration.
 
 ### 5. Responsive Sidebar & Session Management
-Located in [`components/Sidebar.tsx`](file:///d:/rag/RagFrontend/components/Sidebar.tsx):
+Located in [`components/Sidebar.tsx`](file:///d:/rag/Frontend/components/Sidebar.tsx):
 - Categorizes sessions by recency (*Today*, *Yesterday*, *Previous 7 Days*, *Older*).
 - Allows inline renaming of session titles and permanent cascade deletion.
 - Features a bottom BYOK widget indicating current active key status or remaining free tier credits.
 - Level-aligned with the chat header at `h-[52px]` for visual consistency.
 
 ### 6. Settings & Gemini Model Selector
-Located in [`components/SettingsDialog.tsx`](file:///d:/rag/RagFrontend/components/SettingsDialog.tsx):
+Located in [`components/SettingsDialog.tsx`](file:///d:/rag/Frontend/components/SettingsDialog.tsx):
 - Dedicated settings card with masked API key entry, visibility toggles, and model selection:
   - `gemini-3.6-flash` (Recommended: High speed & reasoning)
   - `gemini-2.5-flash`
@@ -185,7 +185,7 @@ Located in [`components/SettingsDialog.tsx`](file:///d:/rag/RagFrontend/componen
 - Direct link to purge all user sessions and vector indices.
 
 ### 7. Evaluation & Benchmark Dashboard
-Located in [`app/evaluation/page.tsx`](file:///d:/rag/RagFrontend/app/evaluation/page.tsx):
+Located in [`app/evaluation/page.tsx`](file:///d:/rag/Frontend/app/evaluation/page.tsx):
 - Connects to backend LLM-as-a-judge endpoints.
 - Displays comparative scores for Relevance, Accuracy (Faithfulness), and Completeness on visual progress bars with detailed feedback logs.
 
@@ -201,7 +201,7 @@ Located in [`app/evaluation/page.tsx`](file:///d:/rag/RagFrontend/app/evaluation
 
 ## Environment Configuration
 
-Create a `.env.local` file in `RagFrontend/`:
+Create a `.env.local` file in `Frontend/`:
 
 ```env
 # Backend API Base URL
@@ -225,7 +225,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ### Installation
 ```bash
 git clone https://github.com/Chirag-2199/DocuMind-AI.git
-cd RAG/RagFrontend
+cd RAG/Frontend
 
 npm install
 ```

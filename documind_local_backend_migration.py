@@ -4,9 +4,9 @@ import shutil
 from datetime import datetime
 
 root = Path.cwd()
-backend = root / "RagBackend"
+backend = root / "Backend"
 if not (backend / "app").is_dir():
-    raise SystemExit("Run from the DocuMind-AI root folder (the folder containing RagBackend).")
+    raise SystemExit("Run from the DocuMind-AI root folder (the folder containing Backend).")
 
 stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 backup = backend / f"_pre_local_migration_{stamp}"

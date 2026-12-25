@@ -153,14 +153,14 @@ git clone https://github.com/Chirag-2199/DocuMind-AI.git
 cd RAG
 
 # 2. Setup & Start Backend (FastAPI + LangGraph)
-cd RagBackend
+cd Backend
 python -m venv venv
 .\\venv\\Scripts\\activate   # On Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 
 # 3. Setup & Start Frontend (Next.js 16 App Router)
-cd ../RagFrontend
+cd ../Frontend
 npm install
 npm run dev`}
                             </pre>
@@ -203,7 +203,7 @@ npm run dev`}
 
                         <div className="overflow-hidden rounded-3xl bg-white">
                             <div className="bg-[#2433FF] px-6 py-4 text-sm font-bold text-white">
-                                Backend Configuration (<code className="font-mono">RagBackend/.env</code>)
+                                Backend Configuration (<code className="font-mono">Backend/.env</code>)
                             </div>
                             <div className="overflow-x-auto p-3 sm:p-5">
                                 <table className="w-full text-left text-sm">

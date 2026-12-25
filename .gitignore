@@ -18,24 +18,39 @@ venv/
 *.sqlite3
 
 # Local document storage
-RagBackend/local_data/
+Backend/local_data/
 
 # Migration and cleanup backups
 _pre_api_migration_*/
 _pre_api_cleanup_*/
-RagBackend/_pre_local_migration_*/
+Backend/_pre_local_migration_*/
 
 # Generated audit reports
 DocuMind_API_Audit.txt
 DocuMind_API_Source_Audit.txt
 DocuMind_Audit.txt
 DocuMind_Current_API_Source.txt
-RagBackend/DocuMind_Backend_Migration_Report.txt
-RagBackend/DocuMind_Backend_Next_Step.txt
-RagBackend/DocuMind_Backend_Remaining_Files.txt
-RagBackend/DocuMind_Current_Backend_Audit.txt
-RagBackend/DocuMind_Final_Source_Report.txt
+Backend/DocuMind_Backend_Migration_Report.txt
+Backend/DocuMind_Backend_Next_Step.txt
+Backend/DocuMind_Backend_Remaining_Files.txt
+Backend/DocuMind_Current_Backend_Audit.txt
+Backend/DocuMind_Final_Source_Report.txt
 
 # Frontend
 node_modules/
 .next/
+
+# Local databases and document storage
+*.db
+*.sqlite
+*.sqlite3
+RagBackend/local_data/
+
+# Migration backups
+RagBackend/_pre_local_migration_*/
+
+# Generated audit reports
+RagBackend/*Audit*.txt
+RagBackend/DocuMind_*Report*.txt
+RagBackend/DocuMind_*Next_Step*.txt
+RagBackend/DocuMind_*Remaining_Files*.txt

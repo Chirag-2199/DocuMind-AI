@@ -8,8 +8,8 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path.cwd()
-APP = ROOT / "RagBackend" / "app"
-MAIN = ROOT / "RagBackend" / "main.py"
+APP = ROOT / "Backend" / "app"
+MAIN = ROOT / "Backend" / "main.py"
 
 TARGETS = [
     APP / "api" / "sessions.py",
@@ -220,7 +220,7 @@ def main() -> int:
     for name in names:
         count = sum(p.read_text(encoding="utf-8", errors="ignore").count(name) for p in py_files if p != config)
         print(f"  {name}: {count} reference(s) outside config.py")
-    print("\nNext: activate RagBackend\\venv and run: python -m compileall app")
+    print("\nNext: activate Backend\\venv and run: python -m compileall app")
     return 0
 
 
