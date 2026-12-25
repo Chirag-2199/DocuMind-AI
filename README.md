@@ -1,345 +1,400 @@
-# AskDoc — Enterprise Document Intelligence & Hybrid RAG Platform
+# DocuMind AI — Local AI-Powered Document Intelligence
 
 <div align="center">
 
-[![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
-[![Google Gemini](https://img.shields.io/badge/Google_Gemini-3.6_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
-[![Pinecone](https://img.shields.io/badge/Pinecone-Serverless_Vector_DB-000000?style=for-the-badge&logo=pinecone&logoColor=white)](https://www.pinecone.io/)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_%26_Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_RAG-1C3C3C?style=for-the-badge&logo=langchain)
+![Ollama](https://img.shields.io/badge/Ollama-Local_AI-000000?style=for-the-badge)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_Storage-5A4FCF?style=for-the-badge)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite)
 
-**Production-grade, agentic Retrieval-Augmented Generation (RAG) platform combining an interactive Next.js 16 user interface with a 10-node cyclic LangGraph FastAPI backend. Features structure-aware document parsing, Reciprocal Rank Fusion (RRF), FlashRank neural reranking, Bring-Your-Own-Key (BYOK) Gemini execution, and automated LLM-as-a-judge evaluation.**
+**Your documents. Your AI. Your machine.**
 
-[Live Web Application](https://askdoc.dilip.website) • [GitHub Monorepo](https://github.com/Chirag-2199/DocuMind-AI) • [Author Portfolio](https://dilipmeghwal.in)
+An AI-powered document intelligence platform that lets you upload documents, ask questions in natural language, and receive context-aware answers backed by document sources — using locally running AI models without depending on paid cloud AI APIs.
+
+[GitHub Repository](https://github.com/Chirag-2199/DocuMind-AI)
 
 </div>
 
 ---
 
-## Table of Contents
-
-- [Overview](#overview)
-- [System Architecture](#system-architecture)
-  - [Full-Stack Data Flow](#1-full-stack-data-flow)
-  - [Agentic LangGraph Quality Loop](#2-agentic-langgraph-quality-loop)
-- [Core Capabilities](#core-capabilities)
-- [Monorepo Structure](#monorepo-structure)
-- [Subsystems & Engineering Highlights](#subsystems--engineering-highlights)
-  - [1. Structure-Aware Document Ingestion](#1-structure-aware-document-ingestion)
-  - [2. Hybrid Retrieval & Reciprocal Rank Fusion (RRF)](#2-hybrid-retrieval--reciprocal-rank-fusion-rrf)
-  - [3. FlashRank Neural Reranking](#3-flashrank-neural-reranking)
-  - [4. Dynamic Bring-Your-Own-Key (BYOK) & Free Tier Quotas](#4-dynamic-bring-your-own-key-byok--free-tier-quotas)
-  - [5. Checkpointer & Multi-Turn Conversation Memory](#5-checkpointer--multi-turn-conversation-memory)
-  - [6. High-Performance TTL Query Response Cache](#6-high-performance-ttl-query-response-cache)
-  - [7. LLM-as-a-Judge Evaluation Suite](#7-llm-as-a-judge-evaluation-suite)
-  - [8. End-to-End Observability & LangSmith Tracing](#8-end-to-end-observability--langsmith-tracing)
-- [Quick Start Guide](#quick-start-guide)
-  - [Prerequisites](#prerequisites)
-  - [1. Backend Setup](#1-backend-setup)
-  - [2. Frontend Setup](#2-frontend-setup)
-- [API Reference](#api-reference)
-- [Automated Testing](#automated-testing)
-- [Production Deployment](#production-deployment)
-- [Author & Credits](#author--credits)
-
----
-
 ## Overview
 
-**AskDoc** is a full-stack document intelligence platform designed to eliminate hallucinations and extract precise facts from complex enterprise documents (PDFs with merged multi-column tables, Word documents, PowerPoint presentations, Excel spreadsheets, CSVs, and raw text).
+**DocuMind AI** is a full-stack Retrieval-Augmented Generation (RAG) application designed to make information inside documents searchable and conversational.
 
-The application is architected as a monorepo consisting of:
-1. **`RagFrontend`**: Modern Next.js 16 client with real-time Server-Sent Events (SSE) streaming, interactive citation inspector pills (`[1]`, `[2]`), BYOK modal configuration, and evaluation dashboards.
-2. **`RagBackend`**: Async FastAPI service orchestrating a 10-node cyclic LangGraph state machine, dense vector search via Pinecone Inference (`llama-text-embed-v2`, 1024-dim), Postgres Full-Text Search, FlashRank neural reranking, and Supabase cloud storage.
+Instead of manually searching through lengthy PDFs, Word documents, spreadsheets, or other files, users can upload their documents and interact with their content through an AI-powered chat interface.
+
+The platform uses locally hosted language and embedding models through Ollama, with ChromaDB for vector storage and SQLite for application persistence.
+
+The goal is simple: build a practical document intelligence system that runs locally, keeps infrastructure costs at zero, and gives users control over their data.
+
+## Key Features
+
+- **Document Intelligence:** Process supported document formats and extract content for retrieval.
+- **Retrieval-Augmented Generation:** Generate answers using relevant document context rather than relying exclusively on model knowledge.
+- **Local AI Inference:** Run language generation and embeddings through Ollama.
+- **Semantic Search:** Store document embeddings in a persistent ChromaDB vector database.
+- **Context-Aware Conversations:** Use LangGraph to orchestrate query processing and conversation workflows.
+- **Source-Grounded Answers:** Connect generated responses with retrieved document context.
+- **Persistent Storage:** Use SQLite for application data and local storage for document files.
+- **Streaming Responses:** Deliver chat responses through Server-Sent Events (SSE).
+- **Full-Stack Interface:** Interact with documents through a modern Next.js application.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 16, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| AI Orchestration | LangChain, LangGraph |
+| Language Model | Ollama — Qwen 2.5 1.5B |
+| Embedding Model | Ollama — nomic-embed-text |
+| Vector Database | ChromaDB |
+| Application Database | SQLite |
+| ORM | SQLAlchemy |
+| Communication | REST API, Server-Sent Events |
+
+### Local AI Models
+
+DocuMind AI uses two locally hosted models:
+
+| Model | Purpose |
+|---|---|
+| `qwen2.5:1.5b` | Natural language understanding and answer generation |
+| `nomic-embed-text` | Document and query embeddings |
+
+No Gemini API key, Pinecone account, or paid AI inference service is required.
 
 ---
 
 ## System Architecture
 
-### 1. Full-Stack Data Flow
+### High-Level Architecture
 
 ```mermaid
-graph TD
-    Client[Next.js 16 Frontend<br/>Tailwind CSS v4 + SWR] -->|HTTPS REST / SSE Stream| API[FastAPI Async Backend]
-    Client -->|User Auth & Tokens| SupaAuth[Supabase Auth]
-    
-    subgraph "Backend Orchestration Layer"
-        API --> Engine[RAG Engine & LangGraph State Machine]
-        Engine --> Cache[In-Memory TTL Semantic Query Cache]
-        Engine --> Checkpointer[PostgresSaver / MemorySaver Checkpointer]
-    end
-    
-    subgraph "Retrieval & AI Services"
-        Engine --> Dense[Pinecone Serverless Vector DB<br/>llama-text-embed-v2 1024d]
-        Engine --> Sparse[PostgreSQL Full-Text Search]
-        Engine --> RRF[Reciprocal Rank Fusion k=60]
-        Engine --> Reranker[FlashRank Neural Ranker]
-        Engine --> LLM[Google Gemini 3.6 / 2.5 Flash & Pro]
-    end
-    
-    subgraph "Persistence Tier"
-        API --> Storage[Supabase Storage Buckets]
-        API --> Postgres[(Supabase PostgreSQL)]
-    end
+flowchart TD
+    User[User] --> Frontend[Next.js Frontend]
+    Frontend -->|REST / SSE| API[FastAPI Backend]
+
+    API --> Graph[LangGraph RAG Workflow]
+
+    Graph --> Query[Query Processing]
+    Query --> Embeddings[Ollama Embeddings]
+
+    Embeddings --> Chroma[(ChromaDB)]
+
+    Chroma --> Retrieval[Relevant Context Retrieval]
+    Retrieval --> Context[Context Construction]
+
+    Context --> LLM[Ollama Chat Model]
+    LLM --> Answer[Generated Answer]
+
+    API --> SQLite[(SQLite Database)]
+    API --> Files[Local Document Storage]
+
+    Answer --> Frontend
+    Frontend --> User
 ```
 
-### 2. Agentic LangGraph Quality Loop
+### RAG Workflow
 
 ```mermaid
-graph TD
-    Start([User Query]) --> Classify[Node: Classify Intent]
-    
-    Classify -->|Chitchat / Greeting| DirectAns[Node: Generate Direct Answer]
-    Classify -->|Document Question| Rephrase[Node: Rephrase & Contextualize Query]
-    
-    Rephrase --> Retrieve[Node: Hybrid Vector + Keyword Retrieval]
-    Retrieve --> Fusion[Service: Reciprocal Rank Fusion]
-    Fusion --> Rerank[Node: FlashRank Neural Reranker]
-    
-    Rerank --> Grade[Node: Grade Retrieval Quality]
-    
-    Grade -->|Context Missing & Retries < 2| Rewrite[Node: Rewrite Search Strategy]
-    Rewrite --> Retrieve
-    
-    Grade -->|Context Relevant| CheckAmbiguity[Node: Check Query Ambiguity]
-    
-    CheckAmbiguity -->|Ambiguous References| Clarify[Node: Generate Clarifying Question]
-    CheckAmbiguity -->|Clear Query| Generate[Node: Generate Cited Answer]
-    
-    Generate --> Stream([SSE Stream: Status + Tokens + Sources + Metrics])
-    DirectAns --> Stream
-    Clarify --> Stream
+flowchart TD
+    A([User Question]) --> B[Classify Intent]
+    B --> C{Document Question?}
+
+    C -->|No| D[Generate Direct Response]
+    C -->|Yes| E[Rephrase Query]
+
+    E --> F[Generate Query Embedding]
+    F --> G[Retrieve Relevant Chunks]
+    G --> H[Rank and Prepare Context]
+
+    H --> I[Generate Answer Using Ollama]
+    D --> J[Stream Response]
+    I --> J
+
+    J --> K([Return Answer to User])
 ```
 
 ---
 
-## Core Capabilities
-
-- **Structure-Aware Document Extraction**: Preserves tables, merged headers, cell coordinates, and slide notes across PDF, DOCX, PPTX, XLSX, CSV, and TXT files.
-- **Hybrid Retrieval (RRF)**: Merges dense cosine vector search with Postgres lexical full-text search using reciprocal rank fusion ($k=60$).
-- **FlashRank Neural Reranker**: Downsamples candidates to the top 8 highest-relevance contexts with zero added cloud latency.
-- **Agentic Quality Loop**: Evaluates context completeness; if missing, reformulates search terms and retries up to 2 times.
-- **Multi-Turn Session Memory**: Uses `PostgresSaver` connection pooling for long-horizon conversation continuity.
-- **Sub-Millisecond Query Cache**: In-memory TTL cache with automated instant invalidation on file upload or session deletion.
-- **Bring-Your-Own-Key (BYOK)**: Flexible configuration allowing users to enter personal Gemini API keys and switch models (`gemini-3.6-flash`, `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-1.5-flash`, `gemini-1.5-pro`).
-- **Free Tier Guardrails**: Server defaults provide 1 session, 1 document, and 2 messages before requiring a custom API key.
-- **LLM-as-a-Judge Evaluation**: Automated tri-factor scoring (Relevance, Accuracy, Completeness) with actionable feedback.
-- **Cloud Storage & Persistence**: Supabase Storage for raw documents with pre-signed download URLs, and Supabase PostgreSQL with cascade deletion.
-
----
-
-## Monorepo Structure
+## Project Structure
 
 ```text
-RAG/
-├── RagBackend/                        # FastAPI RAG Backend
+DocuMind-AI/
+│
+├── RagBackend/
 │   ├── app/
-│   │   ├── api/                       # Chat, sessions, documents, evaluation endpoints
-│   │   ├── core/                      # LangGraph state machine, query cache, RAG engine
-│   │   ├── db/                        # SQLAlchemy database setup & ORM models
-│   │   ├── document_processors/       # Structure-aware PDF, DOCX, PPTX, XLSX, CSV parsers
-│   │   ├── services/                  # Embeddings, RRF search, and Supabase storage
-│   │   ├── auth.py                    # JWT authentication & guest session handlers
-│   │   ├── config.py                  # Settings, cost metrics, and logging
-│   │   ├── middleware.py              # Rate limiting & exception handling
-│   │   └── resilience.py              # Tenacity retries for transient errors
-│   ├── tests/                         # Automated unit & integration tests
-│   ├── main.py                        # ASGI entrypoint
-│   ├── requirements.txt               # Backend Python dependencies
-│   └── README.md                      # Backend documentation
-├── RagFrontend/                       # Next.js 16 Client Application
-│   ├── app/                           # App Router routes (chat, evaluation, docs, privacy)
-│   ├── components/                    # React UI component library (ChatArea, InputArea, Modals)
-│   ├── lib/                           # API client, SWR hooks, Supabase client
-│   ├── public/                        # Static assets & icons
-│   ├── package.json                   # Frontend npm dependencies
-│   └── README.md                      # Frontend documentation
-└── README.md                          # Platform root documentation
+│   │   ├── api/                    # FastAPI routes and endpoints
+│   │   ├── core/                   # RAG engine and LangGraph workflow
+│   │   ├── db/                     # Database configuration and models
+│   │   ├── document_processors/    # Document parsing and extraction
+│   │   ├── services/               # Embeddings, retrieval and storage
+│   │   ├── auth.py                 # Authentication utilities
+│   │   ├── config.py               # Application configuration
+│   │   ├── middleware.py           # Request middleware
+│   │   └── resilience.py           # Error handling and retries
+│   │
+│   ├── tests/                      # Backend tests
+│   ├── main.py                     # FastAPI entry point
+│   ├── requirements.txt            # Python dependencies
+│   └── README.md
+│
+├── RagFrontend/
+│   ├── app/                        # Next.js App Router
+│   ├── components/                 # Reusable React components
+│   ├── lib/                        # API clients and utilities
+│   ├── public/                     # Static assets
+│   ├── package.json
+│   └── README.md
+│
+└── README.md
 ```
 
 ---
 
-## Subsystems & Engineering Highlights
-
-### 1. Structure-Aware Document Ingestion
-Located in `RagBackend/app/document_processors/`:
-- **PDF (`pdf.py`)**: Uses `pdfplumber` for markdown table extraction with cell boundaries. Includes `pytesseract` OCR fallback for scanned pages.
-- **Excel (`xlsx.py`)**: Traverses all sheets via `openpyxl`, preserving sheet names as markdown headings and chunking tabular grids without truncating headers.
-- **Word (`docx.py`)**: Preserves heading hierarchies (`Heading 1`, `Heading 2`) and nested tables.
-- **PowerPoint (`pptx.py`)**: Extracts slide text by shape and includes speaker notes.
-- **Chunking Strategy**: `RecursiveCharacterTextSplitter` with `chunk_size=1800` and `chunk_overlap=300`, using markdown structural separators (`\n# `, `\n## `, `\n### `).
-
-### 2. Hybrid Retrieval & Reciprocal Rank Fusion (RRF)
-Located in `RagBackend/app/services/search.py`:
-- **Dense Vector Search**: Queries Pinecone Serverless with cosine similarity.
-- **Lexical Search**: Queries `document_chunks` table in Postgres using `to_tsvector` and `plainto_tsquery`.
-- **RRF Formula**:
-  $$\text{Score}(d) = \sum_{m \in M} \frac{1}{k + r_m(d)}$$
-  Where $k=60$ and $r_m(d)$ is the document rank in retrieval method $m$.
-
-### 3. FlashRank Neural Reranking
-Located in `RagBackend/app/core/graph_nodes.py`:
-- Fused documents pass through a local `FlashRank` Ranker instance.
-- Top 8 reranked contexts are formatted into numbered `Source [N]:` blocks with complete metadata (filename, page numbers, chunk index) for inline citation generation (`[1]`, `[2]`).
-
-### 4. Dynamic Bring-Your-Own-Key (BYOK) & Free Tier Quotas
-Located in `RagFrontend/components/ApiKeySetupModal.tsx` and `RagBackend/app/api/chat.py`:
-- Clients can send custom `X-Gemini-API-Key` and `X-Gemini-Model` HTTP headers.
-- `RAGEngine.get_llm(api_key, model_name)` dynamically instantiates the LLM per request.
-- **Free Tier Policy**: When using the server key, users are restricted to **1 session, 1 document, and 2 chat messages**. Beyond this, endpoints return `402 Payment Required` prompting the user to supply their own Gemini key.
-
-### 5. Checkpointer & Multi-Turn Conversation Memory
-Located in `RagBackend/app/core/rag_engine.py`:
-- Integrates `PostgresSaver` with psycopg connection pooling against Supabase PostgreSQL.
-- Maintains conversation history across turns keyed by `session_id`. Falls back cleanly to `MemorySaver` if database checkpointer is unavailable.
-
-### 6. High-Performance TTL Query Response Cache
-Located in `RagBackend/app/core/query_cache.py`:
-- Thread-safe TTL cache storing full answers, citations, and metrics.
-- Sub-millisecond response time for repeated queries.
-- Invalidation hooks automatically purge session cache on file uploads or deletions.
-
-### 7. LLM-as-a-Judge Evaluation Suite
-Located in `RagBackend/app/api/evaluations.py` and `RagFrontend/app/evaluation/page.tsx`:
-- Uses structured Gemini prompts to grade RAG responses across:
-  1. **Relevance Score (0-100)**: Directness in addressing the prompt.
-  2. **Accuracy Score (0-100)**: Faithfulness to context passages without hallucinations.
-  3. **Completeness Score (0-100)**: Exhaustiveness of coverage.
-  4. **Overall Score**: Weighted composite average.
-  5. **Qualitative Feedback**: Actionable critique of strengths and omissions.
-
-### 8. End-to-End Observability & LangSmith Tracing
-Every query traces through the following distinct steps in the LangSmith dashboard:
-- `classify_intent`: Direct small talk vs document retrieval classification.
-- `rephrase_query`: Condenses multi-turn conversation context into an standalone search query.
-- `retrieve`: Hybrid Pinecone vector + Supabase Postgres full-text (FTS) search.
-- `rerank`: FlashRank reranking over fused context documents.
-- `grade_retrieval`: Assesses relevance of retrieved context and decides whether to trigger retry.
-- `rewrite_query`: Automatic query optimization on low-confidence retrieval.
-- `check_ambiguity`: Identifies underspecified queries before generation.
-- `generate_answer`: Final synthesized Gemini response with cited source indices.
-
----
-
-## Quick Start Guide
+## Getting Started
 
 ### Prerequisites
-- Node.js 18.18+ or Node.js 20+
-- Python 3.10+
-- Pinecone Account & Index
-- Google Gemini API Key
-- Supabase Project (PostgreSQL & Storage)
 
-### 1. Backend Setup
+Install the following before running the application:
 
-```bash
-cd RagBackend
+- Python 3.13+
+- Node.js 20+
+- npm
+- Ollama
 
-# Create and activate virtual environment
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
+### 1. Install Ollama and Models
 
-# Install dependencies
-pip install -r requirements.txt
+Download Ollama:
 
-# Configure environment variables
-cp .env.example .env
-# Edit .env with your credentials (DATABASE_URL, GOOGLE_API_KEY, PINECONE_API_KEY, etc.)
+https://ollama.com/download
 
-# Start FastAPI development server
-uvicorn main:app --reload --port 8000
+Pull the required models:
+
+```powershell
+ollama pull qwen2.5:1.5b
+ollama pull nomic-embed-text
 ```
 
-### 2. Frontend Setup
+Start Ollama and verify that it is accessible:
 
-```bash
+```powershell
+ollama list
+```
+
+Ollama normally exposes its local API at:
+
+```text
+http://127.0.0.1:11434
+```
+
+### 2. Backend Setup
+
+Open a terminal in the project directory:
+
+```powershell
+cd RagBackend
+```
+
+Create a Python virtual environment:
+
+```powershell
+python -m venv venv
+```
+
+Activate it:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Configure the backend environment using the provided environment example, if present:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Review the configuration and ensure the Ollama URL points to:
+
+```text
+http://127.0.0.1:11434
+```
+
+Start the backend:
+
+```powershell
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Backend API:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```powershell
 cd RagFrontend
+```
 
-# Install dependencies
+Install dependencies:
+
+```powershell
 npm install
+```
 
-# Configure environment variables
-cp .env.example .env.local
-# Edit .env.local (NEXT_PUBLIC_API_BASE_URL=http://localhost:8000)
+Configure frontend environment variables using the provided example, if present. Set the backend API URL to:
 
-# Start Next.js development server
+```text
+http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+```powershell
 npm run dev
 ```
 
-Visit **http://localhost:3000** in your browser.
+Open the application:
+
+```text
+http://localhost:3000
+```
 
 ---
 
-## API Reference
+## API Overview
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/sessions/{id}/chat` | SSE real-time token, status, and citation streaming |
-| `POST` | `/sessions/{id}/regenerate` | Regenerates last response with updated parameters |
-| `GET` | `/sessions/{id}/export` | Exports entire session history as Markdown |
-| `POST` | `/sessions/{id}/upload` | Uploads file to Supabase Storage and indexes in Pinecone |
-| `POST` | `/sessions/{id}/ingest_text` | Directly indexes raw text snippet into vector database |
-| `GET` | `/sessions/{id}/document` | Retrieves file metadata and pre-signed download URL |
-| `POST` | `/sessions` | Creates a new chat session |
-| `GET` | `/sessions` | Lists all chat sessions for the authenticated user |
-| `GET` | `/sessions/{id}/messages` | Retrieves message history with sources and metrics |
-| `PATCH` | `/sessions/{id}` | Renames session title |
-| `DELETE` | `/sessions/{id}` | Cascade deletes session, storage files, and Pinecone vectors |
-| `POST` | `/sessions/{id}/evaluate` | Executes automated LLM-as-a-judge benchmark |
-| `GET` | `/health` | Health check endpoint reporting service status |
+The backend exposes REST endpoints for application operations and streaming chat interactions.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Backend health check |
+| POST | `/sessions` | Create a chat session |
+| GET | `/sessions` | Retrieve chat sessions |
+| POST | `/sessions/{id}/chat` | Send a message and stream the response |
+| GET | `/sessions/{id}/messages` | Retrieve conversation history |
+| PATCH | `/sessions/{id}` | Update session information |
+| DELETE | `/sessions/{id}` | Delete a session |
+
+For the complete endpoint schema, run the backend and visit `/docs`.
 
 ---
 
-## Automated Testing
+## Engineering Highlights
 
-```bash
-# Run backend test suite
+### 1. Retrieval-Augmented Generation
+
+DocuMind AI uses a RAG architecture to ground generated responses in information retrieved from uploaded documents.
+
+The workflow separates document ingestion, embedding generation, vector retrieval, context construction, and answer generation.
+
+### 2. Local Embedding Generation
+
+The `nomic-embed-text` model generates vector representations of document chunks and user queries.
+
+Embeddings are generated locally through Ollama rather than an external embedding API.
+
+### 3. Persistent Vector Storage
+
+ChromaDB stores document embeddings locally, allowing semantic retrieval without requiring a hosted vector database.
+
+### 4. Agentic Workflow Orchestration
+
+LangGraph coordinates the backend workflow, including intent classification, query rephrasing, retrieval, and response generation.
+
+### 5. Local Data Persistence
+
+SQLite and local filesystem storage eliminate the need for a separately hosted relational database or cloud document-storage service.
+
+### 6. Streaming AI Responses
+
+The FastAPI backend supports SSE-based communication, allowing the frontend to receive response updates as generation progresses.
+
+---
+
+## Testing
+
+### Backend
+
+```powershell
 cd RagBackend
-python -m unittest tests.test_rag_pipeline
+.\venv\Scripts\Activate.ps1
 
-# Run frontend production build verification
+python -m compileall app
+python -m py_compile main.py
+```
+
+Run the available automated tests:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+### Frontend
+
+```powershell
 cd RagFrontend
+
 npm run build
 ```
 
 ---
 
-## Production Deployment
+## Design Goals
 
-### Production Backend (Uvicorn)
-```bash
-uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4 --proxy-headers --forwarded-allow-ips='*'
-```
+DocuMind AI is built around a few important principles:
 
-### Production Backend (Docker)
-```bash
-docker build -t askdoc-backend ./RagBackend
-docker run -p 8000:8000 --env-file ./RagBackend/.env askdoc-backend
-```
-
-### Production Frontend (Next.js)
-```bash
-cd RagFrontend
-npm run build
-npm run start -p 3000
-```
+- **Local First:** AI inference and application data remain on the local machine.
+- **Zero API Costs:** No paid third-party AI inference or hosted vector database is required.
+- **Modular Architecture:** Keep document processing, retrieval, orchestration, and presentation separate.
+- **Maintainability:** Use clear backend services and reusable frontend components.
+- **Privacy:** Avoid sending document contents to external AI providers as part of the local inference workflow.
 
 ---
 
-## Author & Credits
+## Project Status
 
-**Dilip Meghwal**
-- **Website**: [https://dilipmeghwal.in](https://dilipmeghwal.in)
-- **LinkedIn**: [linkedin.com/in/dilipmeghwal13](https://www.linkedin.com/in/dilipmeghwal13/)
-- **GitHub**: [@DJ-InfinityCoder](https://github.com/DJ-InfinityCoder)
-- **Contact**: [chiragkumar2199@gmail.com](mailto:chiragkumar2199@gmail.com)
+DocuMind AI is under active development.
+
+The local backend, Ollama model integration, SQLite initialization, ChromaDB integration, and frontend/backend chat flow have been brought up successfully.
+
+Document ingestion, indexing, retrieval quality, and end-to-end citation behavior are still being validated.
+
+---
+
+## Author
+
+**Chirag Kumar**
+
+- GitHub: [@Chirag-2199](https://github.com/Chirag-2199)
+- Project: [DocuMind AI](https://github.com/Chirag-2199/DocuMind-AI)
 
 ---
 
 <div align="center">
-  <sub>Built by Dilip Meghwal • AskDoc Enterprise RAG Platform</sub>
+
+**Built with Python, TypeScript, and local AI.**
+
+*DocuMind AI — Making your documents conversational.*
+
 </div>
