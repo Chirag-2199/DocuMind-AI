@@ -1,0 +1,40 @@
+[project]
+name = "askdoc-backend"
+version = "0.1.0"
+description = "AskDoc RAG FastAPI Backend on Vercel"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "langchain-core",
+    "langchain-google-genai",
+    "langchain-pinecone",
+    "pinecone",
+    "python-multipart",
+    "pypdf",
+    "docx2txt",
+    "langgraph",
+    "python-dotenv",
+    "openpyxl",
+    "psycopg[binary]",
+    "psycopg[pool]",
+    "sqlalchemy",
+    "langchain-text-splitters",
+    "requests",
+    "python-pptx",
+    "pyjwt",
+    "cryptography",
+    "tenacity",
+    "langgraph-checkpoint-postgres",
+    "pdfplumber",
+    "python-docx",
+    "httpx"
+]
+
+[project.optional-dependencies]
+reranking = ["flashrank"]
+excel-fallback = ["pandas"]
+
+[tool.vercel]
+entrypoint = "main:app"
